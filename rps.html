@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Game</title>
+</head>
+<body>
+    <script>
+       function getComputerChoice(){
+            return Math.floor(Math.random()*3);
+       }
+       function getHumanChoice(){
+            let humanChoice = prompt("rock, paper, or scissors")
+            return humanChoice.toLowerCase()
+       }
+
+       function playGame(){
+
+       let humanScore = 0;
+       let computerScore = 0;
+       
+           function playRound(humanChoice, computerChoice){
+                if (humanChoice == 'rock' && computerChoice == 0){
+                    console.log("Draw");
+                }
+                else if(humanChoice == 'rock' && computerChoice == 1){
+                    console.log("Lose");
+                    computerScore++;
+                }
+                else if(humanChoice == "rock"){
+                    console.log("Win");
+                    humanScore++;
+                }
+
+                if (humanChoice == 'paper' && computerChoice == 1){
+                    console.log("Draw");
+                }
+                else if(humanChoice == 'paper' && computerChoice == 2){
+                    console.log("Lose");
+                    computerScore++;
+                }
+                else if(humanChoice == "paper"){
+                    console.log("Win");
+                    humanScore++;
+                }
+
+                if (humanChoice == 'scissor' && computerChoice == 2){
+                    console.log("Draw");
+                }
+                else if(humanChoice == 'scissor' && computerChoice == 0){
+                    console.log("Lose");
+                    computerScore++;
+                }
+                else if(humanChoice == "scissor"){
+                    console.log("Win");
+                    humanScore++;
+                }
+
+                console.log(humanScore);
+                console.log(computerScore);
+           }
+        playRound(getHumanChoice(),getComputerChoice());
+        playRound(getHumanChoice(),getComputerChoice());
+        playRound(getHumanChoice(),getComputerChoice());
+        playRound(getHumanChoice(),getComputerChoice());
+        playRound(getHumanChoice(),getComputerChoice());
+        return console.log(humanScore + " " + computerScore);
+       }
+       playGame();
+    </script>
+</body>
+</html>
