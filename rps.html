@@ -6,7 +6,28 @@
     <title>Rock Paper Scissors Game</title>
 </head>
 <body>
+    <button class="rock">Rock</button>
+
+    <button class="paper">Paper</button>
+
+    <button class="scissor">Scissor</button>
+    <div class="result"> </div>
     <script>
+        const resultDiv = document.querySelector(".result");
+        let rockListner = document.querySelector(".rock").addEventListener("click",function(){
+            playRound("rock",getComputerChoice());
+        });
+
+        let paperListner = document.querySelector(".paper").addEventListener("click",function(){
+            playRound("paper",getComputerChoice());
+
+        });
+
+        let scissorListner = document.querySelector(".scissor").addEventListener("click",function(){
+            playRound("scissor",getComputerChoice());
+
+        });
+
        function getComputerChoice(){
             return Math.floor(Math.random()*3);
        }
@@ -15,59 +36,65 @@
             return humanChoice.toLowerCase()
        }
 
-       function playGame(){
 
        let humanScore = 0;
        let computerScore = 0;
-       
+        
            function playRound(humanChoice, computerChoice){
                 if (humanChoice == 'rock' && computerChoice == 0){
-                    console.log("Draw");
+                    resultDiv.textContent = "Draw";
+                    
                 }
                 else if(humanChoice == 'rock' && computerChoice == 1){
-                    console.log("Lose");
+                    
+                    resultDiv.textContent = "Lose";
                     computerScore++;
                 }
                 else if(humanChoice == "rock"){
-                    console.log("Win");
+                    resultDiv.textContent = "Win";
+                    
                     humanScore++;
                 }
 
                 if (humanChoice == 'paper' && computerChoice == 1){
-                    console.log("Draw");
+                    resultDiv.textContent = "Draw";;
                 }
                 else if(humanChoice == 'paper' && computerChoice == 2){
-                    console.log("Lose");
+                    resultDiv.textContent = "Lose";
                     computerScore++;
                 }
                 else if(humanChoice == "paper"){
-                    console.log("Win");
+                    resultDiv.textContent = "Win";
                     humanScore++;
                 }
 
                 if (humanChoice == 'scissor' && computerChoice == 2){
-                    console.log("Draw");
+                    resultDiv.textContent = "Draw";
                 }
                 else if(humanChoice == 'scissor' && computerChoice == 0){
-                    console.log("Lose");
+                    resultDiv.textContent = "Lose";
                     computerScore++;
                 }
                 else if(humanChoice == "scissor"){
-                    console.log("Win");
+                    resultDiv.textContent = "Win";
                     humanScore++;
+                }
+                if( humanScore == 5){
+                    resultDiv.textContent = 'You win; your score: ' + humanScore + " computer score: " +computerScore;
+                    humanScore = 0;
+                    computerScore = 0;
+                }
+                else if(computerScore == 5){
+                    resultDiv.textContent = 'You lose; your score: ' + humanScore + " computer score: " +computerScore;
+                    humanScore = 0;
+                    computerScore = 0;
                 }
 
                 console.log(humanScore);
                 console.log(computerScore);
+
            }
-        playRound(getHumanChoice(),getComputerChoice());
-        playRound(getHumanChoice(),getComputerChoice());
-        playRound(getHumanChoice(),getComputerChoice());
-        playRound(getHumanChoice(),getComputerChoice());
-        playRound(getHumanChoice(),getComputerChoice());
-        return console.log(humanScore + " " + computerScore);
-       }
-       playGame();
+       
     </script>
 </body>
 </html>
